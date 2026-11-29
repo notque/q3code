@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --q3-bg: #0c0e12;
+  --q3-surface: #131720;
+  --q3-surface-elevated: #181d28;
+  --q3-border: #222938;
+  --q3-border-strong: #2e374a;
+  --q3-text: #e6edf3;
+  --q3-text-muted: #8b95a7;
+  --q3-text-subtle: #647087;
+  --q3-accent: #10b981;
+  --q3-accent-soft: rgba(16, 185, 129, 0.14);
+  --q3-amber: #f59e0b;
+  --q3-amber-soft: rgba(245, 158, 11, 0.14);
+  --q3-danger: #ef4444;
+  --q3-diff-add-bg: rgba(16, 185, 129, 0.12);
+  --q3-diff-add-gutter: rgba(16, 185, 129, 0.22);
+  --q3-diff-del-bg: rgba(239, 68, 68, 0.12);
+  --q3-diff-del-gutter: rgba(239, 68, 68, 0.22);
+  --q3-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --q3-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--q3-bg);
+  color: var(--q3-text);
+  font-family: var(--q3-font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--q3-font-mono);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242c3d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333e54;
+}
+
+.q3-diff-add {
+  background-color: var(--q3-diff-add-bg);
+}
+
+.q3-diff-del {
+  background-color: var(--q3-diff-del-bg);
+}
+
+.q3-xterm-host .xterm {
+  height: 100%;
+  padding: 6px 8px;
+}
+
+.q3-xterm-host .xterm-viewport {
+  background-color: #0c0e12 !important;
+}

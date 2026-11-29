@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Verify clean-room and zero-outbound-network hygiene
+        run: |
+          node -e '
+            import fs from "node:fs";
+            import path from "node:path";
+
+            const bannedDeps = ["posthog", "sentry", "mixpanel", "amplitude", "opentelemetry", "clerk", "tailscale"];
+            const pkgFiles = [
+              "package.json",
+              "packages/contracts/package.json",
+              "packages/core/package.json",
+              "packages/providers/package.json",
+              "packages/ui/package.json",
+              "apps/cli/package.json",
+              "apps/desktop/package.json",
+            ];
+            for (const file of pkgFiles) {
+              if (!fs.existsSync(file)) continue;
+              const raw = fs.readFileSync(file, "utf8").toLowerCase();
+              for (const dep of bannedDeps) {
+                if (raw.includes(dep)) {
+                  console.error(`Forbidden telemetry/remote dependency "${dep}" found in ${file}`);
+                  process.exit(1);
+                }
+              }
+            }
+            console.log("Clean-room and zero-telemetry package check passed.");
+          '

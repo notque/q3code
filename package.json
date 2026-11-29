@@ -1,0 +1,33 @@
+{
+  "name": "q3code",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only, zero-telemetry desktop and browser workbench for coding agents",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "biome check --vcs-enabled=true --vcs-client-kind=git --vcs-use-ignore-file=true --indent-style=space --line-width=100 .",
+    "lint:fix": "biome check --write --vcs-enabled=true --vcs-client-kind=git --vcs-use-ignore-file=true --indent-style=space --line-width=100 .",
+    "format": "biome format --write --vcs-enabled=true --vcs-client-kind=git --vcs-use-ignore-file=true --indent-style=space --line-width=100 .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "pnpm --filter @q3code/cli dev",
+    "start": "pnpm --filter @q3code/cli start",
+    "check:all": "pnpm lint && pnpm build && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

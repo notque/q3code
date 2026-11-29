@@ -1,0 +1,25 @@
+{
+  "name": "@q3code/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@q3code/contracts": "workspace:*",
+    "@q3code/core": "workspace:*",
+    "@q3code/providers": "workspace:*"
+  },
+  "peerDependencies": {
+    "electron": ">=34.0.0"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    }
+  }
+}
